@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import {existsSync, readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {defineConfigWithTheme, type DefaultTheme, type HeadConfig} from 'vitepress'
+import {lastPublished, postList, posts} from './posts.mts'
 
 // Absolute origin for link-preview tags: og:url and og:image must be absolute.
 const SITE = 'https://jacoblindev.github.io'
@@ -26,6 +27,9 @@ function currentRevision(): string {
   return rev
 }
 
+// Where the list of posts goes in docs/notes/index.md.
+const POST_LIST = '<!-- posts -->'
+
 export type ThemeConfig = DefaultTheme.Config & {revision: string}
 
 // https://vitepress.dev/reference/site-config
@@ -37,10 +41,17 @@ export default defineConfigWithTheme<ThemeConfig>({
   lastUpdated: true,
   appearance: true, // Enabling appearance toggle
   markdown: {
+    // Two rules. On /notes/, the POST_LIST line becomes the list of posts, as
+    // Markdown, so its links and search entries work like any other page's.
     // ```mermaid fences become <Mermaid>, rendered client-side by
     // theme/components/Mermaid.vue. The source is URI-encoded so braces and
     // quotes in diagram syntax never reach Vue's template compiler.
     config(md) {
+      md.core.ruler.before('normalize', 'post-list', state => {
+        if (state.env?.relativePath !== 'notes/index.md') return
+        if (!state.src.includes(POST_LIST)) throw new Error(`docs/notes/index.md: no "${POST_LIST}" line`)
+        state.src = state.src.replace(POST_LIST, postList)
+      })
       const fence = md.renderer.rules.fence!
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
@@ -67,6 +78,13 @@ export default defineConfigWithTheme<ThemeConfig>({
     ['meta', {name: 'author', content: 'Jacob Lin'}],
     ['meta', {name: 'twitter:card', content: 'summary_large_image'}]
   ],
+  // A new post changes what /notes/ shows without touching its file, so that
+  // page's DATE is the newest post's when that is later than its own commit.
+  transformPageData(pageData) {
+    if (pageData.relativePath === 'notes/index.md' && pageData.lastUpdated) {
+      return {lastUpdated: Math.max(pageData.lastUpdated, lastPublished())}
+    }
+  },
   // Per-page link-preview tags (LinkedIn, Slack, X, iMessage…). A post sets
   // `description`, and optionally `image` + `imageAlt`, in its frontmatter;
   // anything unset falls back to the site description and the default card.
@@ -107,12 +125,7 @@ export default defineConfigWithTheme<ThemeConfig>({
       '/notes/': [
         {
           text: 'Notes',
-          items: [
-            {text: 'Webhooks are not API calls', link: '/notes/webhooks-are-not-api-calls/'},
-            {text: 'Webhooks: sync or queue', link: '/notes/webhooks-sync-or-queue/'},
-            {text: 'Webhook loops', link: '/notes/webhook-loops/'},
-            {text: "Skills are inflating. The fundamentals aren't.", link: '/notes/skills-are-inflating/'}
-          ]
+          items: posts().map(({title, link}) => ({text: title, link}))
         }
       ]
     },

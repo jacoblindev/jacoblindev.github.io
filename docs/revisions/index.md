@@ -52,6 +52,7 @@ the title block — says "planned" before a word is read.
 
 | Rev | Date | Change |
 |:---:|---|---|
+| **G** | 2026-12-27 | The list on [Notes](/notes/) and the sidebar are built from the posts themselves, so a new post shows up in both. ([#13](https://github.com/jacoblindev/jacoblindev.github.io/pull/13)) |
 | **F** | 2026-10-19 | On a phone, a wide diagram stops shrinking once its labels reach 12px and scrolls sideways instead, with a fade at the edge that has more. ([#9](https://github.com/jacoblindev/jacoblindev.github.io/pull/9)) |
 | **E** | 2026-10-19 | The footer's `PROJECT` names the series a post belongs to, or its topic, and `JLNotes` everywhere else. ([#8](https://github.com/jacoblindev/jacoblindev.github.io/pull/8)) |
 | **D** | 2026-10-03 | This page. The footer's `REV` links here, and its `DATE` shows when each page last changed. |

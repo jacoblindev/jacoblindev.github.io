@@ -11,7 +11,7 @@ at the revision table on a drawing.
 
 ## Spec {#spec}
 
-- **[VitePress 2](https://vitepress.dev/)** (2.0.0-alpha.20) on **Vue 3.5**,
+- **[VitePress 2](https://vitepress.dev/)** (2.0.0-alpha.21) on **Vue 3.5**,
   extending the default theme. Four custom components, all `<script setup>`:
   `ChamferedCard`, `TitleBlock`, `NotFound` and `Mermaid`.
 - **Vanilla CSS** on custom properties. No CSS framework; the palette lives in
@@ -52,6 +52,7 @@ the title block — says "planned" before a word is read.
 
 | Rev | Date | Change |
 |:---:|---|---|
+| **H** | 2026-12-27 | VitePress, Vue and Mermaid updated to their latest releases on the same major version. Every page looks as it did. ([#14](https://github.com/jacoblindev/jacoblindev.github.io/pull/14)) |
 | **G** | 2026-12-27 | The list on [Notes](/notes/) and the sidebar are built from the posts themselves, so a new post shows up in both. ([#13](https://github.com/jacoblindev/jacoblindev.github.io/pull/13)) |
 | **F** | 2026-10-19 | On a phone, a wide diagram stops shrinking once its labels reach 12px and scrolls sideways instead, with a fade at the edge that has more. ([#9](https://github.com/jacoblindev/jacoblindev.github.io/pull/9)) |
 | **E** | 2026-10-19 | The footer's `PROJECT` names the series a post belongs to, or its topic, and `JLNotes` everywhere else. ([#8](https://github.com/jacoblindev/jacoblindev.github.io/pull/8)) |

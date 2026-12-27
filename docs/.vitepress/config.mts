@@ -110,7 +110,8 @@ export default defineConfigWithTheme<ThemeConfig>({
           items: [
             {text: 'Webhooks are not API calls', link: '/notes/webhooks-are-not-api-calls/'},
             {text: 'Webhooks: sync or queue', link: '/notes/webhooks-sync-or-queue/'},
-            {text: 'Webhook loops', link: '/notes/webhook-loops/'}
+            {text: 'Webhook loops', link: '/notes/webhook-loops/'},
+            {text: "Skills are inflating. The fundamentals aren't.", link: '/notes/skills-are-inflating/'}
           ]
         }
       ]
